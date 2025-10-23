@@ -1,0 +1,153 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color: #222; background: #f7f8fa; line-height: 1.45; }
+
+html, body{
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background-color: rgba(53, 53, 53, 0.037);
+}
+
+.wrapper{
+    display: grid;
+    place-items: center;
+    padding: 2rem 1rem;
+    border-radius: 14px;
+}
+
+.page{
+    width: min(80%, 1100px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(250,250,252,0.95));
+    padding: 0;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(13,15,20,0.06);
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: 
+    "navbar navbar"
+    "header header"
+    "main sidebar"
+    "footer footer";
+    gap: 0rem 1rem 1rem 1rem;
+}
+
+.navbar{
+    grid-area: navbar;
+    background-color: #2156a2;
+    color: white;
+    padding: 0rem 2rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 10px 10px 0px 0px;
+}
+.navbar .menu a{
+    color: white;
+    text-decoration: none;
+}
+.navbar .menu{
+    display: flex;
+    gap: 1rem;
+}
+
+.header{
+    grid-area: header;
+    background-color: #e0e8f1;
+    text-align: center;
+    padding: 0.5rem 0 2.5rem 0;
+    margin: 0;
+}
+.header h1{
+    font-size: 2rem;
+    color: rgb(56, 55, 55);
+}
+.header p{
+    font-size: 0.95rem;
+    margin: 0rem 4.5rem;
+}
+
+.main{
+    grid-area: main;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: repeat(3, 0.6fr);
+    gap: 0;
+    align-items: start;
+}
+.card {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-height: 260px;
+    margin: 0.8rem;
+}
+.card .thumb {
+    width: 99%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    border-radius: 3px;
+    margin: 0.055rem;
+}
+.card .thumb img { width:100%; height:100%; object-fit:cover; display:block;}
+.card h3 { margin: 0; font-size: 1.25rem; }
+.card p { margin: 0; color: #666; font-size: 0.9rem; }
+
+.sidebar{
+    grid-area: sidebar;
+    padding: 1rem;
+    margin: 1rem;
+}
+.sidebar h2 { margin-top: 0; font-size: 1.25rem; }
+.sidebar p { color: var(--muted); margin-bottom: 0.25rem; }
+
+
+.footer{
+    grid-area: footer;
+    align-items: center;
+    text-align: center;
+    padding: 0.85rem 0rem;
+    border-top: 1px solid #e9eef5;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 1000px) {
+    .page {
+    grid-template-columns: 1fr; /* single column stacked */
+    grid-template-areas:
+        "navbar"
+        "header"
+        "main"
+        "sidebar"
+        "footer";
+    }
+    .main{
+    grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* small screens: stack cards vertically, reduce paddings & font sizes */
+@media (max-width: 640px) {
+    .page { padding: 1rem; border-radius: 10px; }
+    .header h1 { font-size: 1.5rem; }
+    .header p { font-size: 0.87rem; }
+
+    .main {
+    grid-template-columns: 1fr;
+    }
+
+    .card { min-height: auto; }
+
+    .footer {
+    flex-direction: column;
+    gap: .5rem;
+    align-items: flex-start;
+    }
+}
+
+/* very small devices: tighten spacing */
+@media (max-width: 420px) {
+    .card { padding: 0.85rem; border-radius: 8px; }
+    aside.site-sidebar { padding: .75rem; }
+}
